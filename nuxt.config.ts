@@ -1,3 +1,5 @@
+import pkg from "./package.json";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
@@ -190,10 +192,16 @@ export default defineNuxtConfig({
       // and NUXT_PUBLIC_UMAMI_ID at container start. Empty = no tracking (the
       // umami plugin injects the script only when both are set). The built image
       // is analytics-agnostic — config is applied at deploy, never baked.
+      // DOMAINS restricts tracking to the listed hostnames (comma-separated,
+      // empty = no restriction); ENVIRONMENT tags error reports.
       umami: {
         host: "",
         id: "",
+        domains: "wordus.xyz,www.wordus.xyz",
+        environment: "production",
       },
+      // App version (package.json), used as the Umami error release tag.
+      version: pkg.version,
     },
   },
 });
