@@ -1,3 +1,17 @@
+# [2.3.0](https://github.com/corploc/wordus/compare/v2.2.1...v2.3.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **analytics:** strip room codes from tracked URLs ([9a9375c](https://github.com/corploc/wordus/commit/9a9375ccc3cccba29e831b48f438c1a546a3ec70))
+
+
+### Features
+
+* **analytics:** enrich events, add session props and error capture ([06f73b0](https://github.com/corploc/wordus/commit/06f73b0fc50a3138087a36ba5b73d7b20b10e9b2))
+
+
+
 ## [2.2.1](https://github.com/corploc/wordus/compare/v2.2.0...v2.2.1) (2026-06-19)
 
 
