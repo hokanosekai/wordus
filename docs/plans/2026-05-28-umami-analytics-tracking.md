@@ -1,5 +1,7 @@
 # Umami Analytics Tracking — Implementation Plan
 
+> **Update (2026-12):** the event set below was reworked. Current events: `room-created` (+ language, duration, word-count, max-players), `room-joined`, `game-started` (+ host, max-players, restart; replaces `game-restarted`), `game-ended` (+ host, words-typed, misses, accuracy, word-count), `invite-copied` (fired only after a successful copy), `session-restored`, `socket-error` (business errors only, deduplicated per 60 s; `invalid-input` is counted as `misses` instead). `theme-toggled` and `lang-switched` were replaced by `identify({ lang, theme })` session properties (no id). Unexpected socket errors, `connect_error` and abnormal disconnects go through `captureException`. Room codes are rewritten to `code=*` in tracked URLs and referrers by a `data-before-send` hook. Source of truth: `app/constants/analytics.ts`, `app/utils/analytics.ts`, `app/plugins/umami.ts`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Implement 10 custom analytics events covering the full player funnel, key interactions, and reliability signals — using Umami v3's programmatic and declarative APIs.

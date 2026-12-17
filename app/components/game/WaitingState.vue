@@ -52,7 +52,6 @@
             </div>
 
             <button @click="handleCopyLink"
-              data-umami-event="invite-copied"
               class="px-6 py-3 bg-player-yellow hover:bg-player-yellow/80 text-white font-bold rounded-lg transition">
               {{ $t('game.copy') }}
             </button>
@@ -73,6 +72,7 @@
 
 <script setup lang="ts">
 import type { Room, User } from '~/types'
+import { AnalyticsEvent } from '~/constants/analytics'
 
 interface Props {
   room: Room
@@ -88,6 +88,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const analytics = useUmami()
 
 // Link visibility state
 const isLinkVisible = ref(false)
@@ -111,6 +112,7 @@ const getLanguageName = (lang: string) => {
 const handleCopyLink = async () => {
   try {
     await navigator.clipboard.writeText(inviteLink.value)
+    analytics.track(AnalyticsEvent.INVITE_COPIED, { 'player-count': props.room.users.length })
     emit('copy-link')
   } catch (err) {
     console.error('Failed to copy:', err)

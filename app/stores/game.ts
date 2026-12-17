@@ -2,7 +2,14 @@ import { defineStore } from 'pinia'
 import type { Socket } from 'socket.io-client'
 import type { Room, User, RoomSettings, Word, FloatingPoint } from '~/types'
 import { loadSession, saveSession, clearSession, updateRoomCode, getOrCreateSessionId } from '~/utils/session'
-import { AnalyticsEvent, KNOWN_SOCKET_ERRORS } from '~/constants/analytics'
+import {
+  AnalyticsEvent,
+  KNOWN_SOCKET_ERRORS,
+  BUSINESS_SOCKET_ERRORS,
+  EXCEPTION_SOCKET_ERRORS,
+  SOCKET_ERROR_DEDUP_MS,
+} from '~/constants/analytics'
+import { computeAccuracy, createDedup } from '~/utils/analytics'
 
 export const useGameStore = defineStore('game', () => {
   // State
@@ -22,6 +29,17 @@ export const useGameStore = defineStore('game', () => {
   let toast: any = null
   let t: any = null
   let analytics: ReturnType<typeof useUmami> | null = null
+
+  // Analytics-only state (never sent as-is: only aggregates leave the browser)
+  let pendingRoomSettings: RoomSettings | null = null
+  let wordsTyped = 0
+  let misses = 0
+  const shouldReportSocketError = createDedup(SOCKET_ERROR_DEDUP_MS)
+
+  const isHost = (r: Room) => {
+    const me = r.users.find(u => u.sessionId === user.value?.sessionId)
+    return me?.isOwner ?? user.value?.isOwner ?? false
+  }
 
   // ======================
   // Socket Lifecycle
@@ -99,6 +117,7 @@ export const useGameStore = defineStore('game', () => {
     // Connection events
     socket.on('connect', handleConnect)
     socket.on('disconnect', handleDisconnect)
+    socket.on('connect_error', handleConnectError)
     socket.on('error', handleError)
 
     // Room events
@@ -131,6 +150,7 @@ export const useGameStore = defineStore('game', () => {
     // Remove all listeners
     socket.off('connect', handleConnect)
     socket.off('disconnect', handleDisconnect)
+    socket.off('connect_error', handleConnectError)
     socket.off('error', handleError)
     socket.off('refresh_room', handleRefreshRoom)
     socket.off('game_started', handleGameStarted)
@@ -159,9 +179,27 @@ export const useGameStore = defineStore('game', () => {
     attemptSessionRestore()
   }
 
-  const handleDisconnect = () => {
-    console.log('[Socket] Disconnected')
+  const handleConnectError = (err: Error) => {
+    console.error('[Socket] Connect error:', err.message)
+    if (shouldReportSocketError('connect_error')) {
+      analytics?.captureException(err, {
+        tags: { source: 'socket' },
+        fingerprint: ['socket', 'connect_error'],
+      })
+    }
+  }
+
+  const handleDisconnect = (reason?: string) => {
+    console.log('[Socket] Disconnected', reason)
     isConnected.value = false
+
+    // 'io client disconnect' = we closed it on purpose, not an error
+    if (reason && reason !== 'io client disconnect' && shouldReportSocketError(`disconnect:${reason}`)) {
+      analytics?.captureException(new Error(`socket:disconnect:${reason}`), {
+        tags: { source: 'socket' },
+        fingerprint: ['socket', 'disconnect', reason],
+      })
+    }
     // Don't clear session - we want to rejoin on reconnect
     toast?.info({
       title: t('toast.disconnected')
@@ -184,7 +222,21 @@ export const useGameStore = defineStore('game', () => {
       : errorData.user_id === user.value?.id
 
     if (isMyError) {
-      analytics?.track(AnalyticsEvent.SOCKET_ERROR, { error: errorKey })
+      if (errorKey === 'invalid-input') {
+        // Gameplay signal, aggregated as `misses` on game-ended (no event)
+        misses++
+      } else if ((BUSINESS_SOCKET_ERRORS as readonly string[]).includes(errorKey)) {
+        if (shouldReportSocketError(`event:${errorKey}`)) {
+          analytics?.track(AnalyticsEvent.SOCKET_ERROR, { error: errorKey })
+        }
+      } else if ((EXCEPTION_SOCKET_ERRORS as readonly string[]).includes(errorKey)) {
+        if (shouldReportSocketError(`exception:${errorKey}`)) {
+          analytics?.captureException(new Error(`socket:${errorKey}`), {
+            tags: { source: 'socket' },
+            fingerprint: ['socket', errorKey],
+          })
+        }
+      }
     }
 
     // If room not found during rejoin, clear session
@@ -214,16 +266,19 @@ export const useGameStore = defineStore('game', () => {
     const isRestart = room.value?.state === 'ENDED'
     room.value = data.room
 
+    // Fresh counters for this game
+    wordsTyped = 0
+    misses = 0
+
     analytics?.track(AnalyticsEvent.GAME_STARTED, {
       'player-count': data.room.users.length,
       duration: data.room.settings.duration,
       'word-count': data.room.settings.wordCount,
+      'max-players': data.room.settings.maxPlayers,
       language: data.room.settings.language,
+      host: isHost(data.room),
+      restart: isRestart,
     })
-
-    if (isRestart) {
-      analytics?.track(AnalyticsEvent.GAME_RESTARTED)
-    }
 
     toast?.success({
       title: t('toast.gameStarted')
@@ -249,6 +304,8 @@ export const useGameStore = defineStore('game', () => {
     newCombo: number
   }) => {
     console.log('[Socket] Word result', data)
+    if (data.correct) wordsTyped++
+    else misses++
     // Update local user snapshot immediately
     if (user.value) {
       user.value.score = data.newScore
@@ -303,6 +360,11 @@ export const useGameStore = defineStore('game', () => {
         score: me?.score ?? 0,
         rank,
         language: data.room.settings.language,
+        'word-count': data.room.settings.wordCount,
+        host: me?.isOwner ?? false,
+        'words-typed': wordsTyped,
+        misses,
+        accuracy: computeAccuracy(wordsTyped, misses),
       })
     }
 
@@ -332,7 +394,16 @@ export const useGameStore = defineStore('game', () => {
     // Update room code in localStorage
     updateRoomCode(data.room_id)
 
-    analytics?.track(AnalyticsEvent.ROOM_CREATED)
+    const settings = pendingRoomSettings
+    pendingRoomSettings = null
+    analytics?.track(AnalyticsEvent.ROOM_CREATED, settings
+      ? {
+        language: settings.language,
+        duration: settings.duration,
+        'word-count': settings.wordCount,
+        'max-players': settings.maxPlayers,
+      }
+      : undefined)
 
     toast?.success({
       title: t('toast.roomCreated'),
@@ -409,6 +480,7 @@ export const useGameStore = defineStore('game', () => {
     }
 
     console.log('[GameStore] Creating room:', { settings, username })
+    pendingRoomSettings = settings
     socket.emit('host_room', { settings, username })
   }
 
