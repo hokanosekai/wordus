@@ -73,5 +73,39 @@
     "usernameRequired": "Un pseudo est requis",
     "roomCodeRequired": "Un code de partie est requis",
     "invalidRoomCode": "Code de partie invalide"
+  },
+  "seo": {
+    "home": {
+      "title": "Wordus : jeu de frappe multijoueur en ligne, gratuit",
+      "description": "Jeu de dactylographie multijoueur gratuit : tape les mots plus vite que tes amis, en français, anglais ou latin. Sans compte, directement dans le navigateur.",
+      "ogImageAlt": "Wordus, jeu de dactylographie multijoueur en temps réel : logo et scoreboard"
+    },
+    "join": {
+      "title": "Rejoindre une partie de Wordus avec un code d'invitation",
+      "description": "Tu as reçu un lien ou un code d'invitation ? Choisis ton pseudo et ton avatar, puis rejoins la partie de frappe multijoueur Wordus en un clic.",
+      "ogImageAlt": "Wordus, rejoindre une partie de dactylographie multijoueur"
+    }
+  },
+  "landing": {
+    "title": "Wordus, le jeu de frappe multijoueur en temps réel",
+    "pitch": "Wordus est un jeu de dactylographie gratuit qui se joue dans le navigateur, sans compte ni installation. Crée une partie, partage le code d'invitation à tes amis et tape les mots affichés plus vite qu'eux pour grimper au scoreboard.",
+    "howTitle": "Comment jouer",
+    "steps": [
+      "Crée une partie : choisis la durée (30 à 180 secondes), le nombre de mots affichés en même temps (1 à 8) et la langue des mots.",
+      "Choisis ton pseudo et ton avatar, puis partage le code ou le lien d'invitation (jusqu'à 6 joueurs).",
+      "Quand la partie démarre, tape chaque mot affiché le plus vite possible : le premier à le terminer marque le point.",
+      "À la fin du chrono, le scoreboard désigne le vainqueur. Relance une partie pour la revanche."
+    ],
+    "langTitle": "Trois langues de jeu",
+    "langText": "Joue avec des mots français, anglais ou latin. Le site lui-même est disponible en français et en anglais.",
+    "ctaText": "Tu as déjà un code d'invitation ?",
+    "ctaLink": "Rejoindre une partie",
+    "playTitle": "Lancer une partie"
+  },
+  "joinPage": {
+    "title": "Rejoindre une partie de Wordus",
+    "text": "Choisis ton pseudo et ton avatar, puis clique sur le bouton pour entrer dans la partie. Pas de compte à créer.",
+    "createText": "Pas de code d'invitation ?",
+    "createLink": "Crée ta propre partie"
   }
 }

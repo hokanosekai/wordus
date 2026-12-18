@@ -1,12 +1,12 @@
 <template>
   <header class="py-6 px-8 bg-background border-b border-border transition-colors">
     <div class="flex items-center justify-between">
-      <h1 class="text-3xl font-bold flex items-center gap-3">
-        <img :src="logoSrc" alt="Logo" class="w-12 h-12">
+      <p class="text-3xl font-bold flex items-center gap-3">
+        <img :src="logoSrc" alt="Wordus" class="w-12 h-12">
         <NuxtLink to="/" class="text-text-primary hover:opacity-80 transition">
           Wordus.xyz
         </NuxtLink>
-      </h1>
+      </p>
 
       <nav class="flex items-center gap-4">
         <ClientOnly>

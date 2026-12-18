@@ -59,10 +59,6 @@ const router = useRouter()
 const gameStore = useGameStore()
 const { t } = useI18n()
 
-definePageMeta({
-  layout: 'default'
-})
-
 // Extract room code from query params and convert to uppercase
 const roomCode = computed(() => {
   const code = route.query.code as string

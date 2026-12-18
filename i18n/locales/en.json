@@ -73,5 +73,39 @@
     "usernameRequired": "Username is required",
     "roomCodeRequired": "Room code is required",
     "invalidRoomCode": "Invalid room code"
+  },
+  "seo": {
+    "home": {
+      "title": "Wordus: free online multiplayer typing game",
+      "description": "Free multiplayer typing game: type the words faster than your friends, in French, English or Latin. No account needed, right in your browser.",
+      "ogImageAlt": "Wordus, real-time multiplayer typing game: logo and scoreboard"
+    },
+    "join": {
+      "title": "Join a Wordus game with an invite code",
+      "description": "Got an invite link or code? Pick a username and an avatar, then join the Wordus multiplayer typing game in one click.",
+      "ogImageAlt": "Wordus, join a multiplayer typing game"
+    }
+  },
+  "landing": {
+    "title": "Wordus, the real-time multiplayer typing game",
+    "pitch": "Wordus is a free typing game you play in your browser, with no account or install. Create a game, share the invite code with your friends and type the displayed words faster than they do to climb the scoreboard.",
+    "howTitle": "How to play",
+    "steps": [
+      "Create a game: pick the duration (30 to 180 seconds), how many words show at once (1 to 8) and the word language.",
+      "Choose your username and avatar, then share the invite code or link (up to 6 players).",
+      "When the game starts, type each displayed word as fast as you can: the first to finish it scores the point.",
+      "When the timer ends, the scoreboard names the winner. Start a new game for the rematch."
+    ],
+    "langTitle": "Three game languages",
+    "langText": "Play with French, English or Latin words. The site itself is available in French and English.",
+    "ctaText": "Already have an invite code?",
+    "ctaLink": "Join a game",
+    "playTitle": "Start a game"
+  },
+  "joinPage": {
+    "title": "Join a Wordus game",
+    "text": "Choose your username and avatar, then click the button to enter the game. No account to create.",
+    "createText": "No invite code?",
+    "createLink": "Create your own game"
   }
 }

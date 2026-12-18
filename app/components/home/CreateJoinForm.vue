@@ -91,10 +91,6 @@ const toast = useToast()
 const gameStore = useGameStore()
 const { t } = useI18n()
 
-definePageMeta({
-  layout: 'default'
-})
-
 // Form State
 const duration = ref(60)
 const wordCount = ref(5)
