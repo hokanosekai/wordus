@@ -1,3 +1,13 @@
+## [2.3.1](https://github.com/corploc/wordus/compare/v2.3.0...v2.3.1) (2026-12-18)
+
+
+### Features
+
+* **seo:** add JSON-LD, manifest and clean global head ([82e17bd](https://github.com/corploc/wordus/commit/82e17bd2be8f1580eaeaeec6aec149d7d0b61687))
+* **seo:** server-render home and join pages with text content ([7a6637c](https://github.com/corploc/wordus/commit/7a6637cce9bbfa6bca6f2cbcbe1bf46970433f64))
+
+
+
 # [2.3.0](https://github.com/corploc/wordus/compare/v2.2.1...v2.3.0) (2026-12-17)
 
 
