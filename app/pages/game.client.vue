@@ -2,7 +2,7 @@
   <header class="py-6 px-8 bg-background border-b border-border transition-colors">
     <div class="flex items-center justify-between">
       <h1 class="text-3xl font-bold flex items-center gap-2">
-        <img :src="logoSrc" alt="Logo" class="w-12 h-12">
+        <img :src="logoSrc" alt="Wordus" class="w-12 h-12">
         <NuxtLink to="/" class="text-text-primary hover:opacity-80 transition">
           Wordus.xyz
         </NuxtLink>
@@ -67,6 +67,8 @@
 definePageMeta({
   layout: 'game'
 })
+
+useSeoMeta({ robots: 'noindex, nofollow' })
 
 const toast = useToast()
 const gameStore = useGameStore()

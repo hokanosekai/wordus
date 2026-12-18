@@ -6,6 +6,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   nitro: {
+    compressPublicAssets: true,
     experimental: {
       websocket: true,
     },
@@ -18,7 +19,6 @@ export default defineNuxtConfig({
       title: "Wordus - Jeu de dactylographie multijoueur en temps réel",
       htmlAttrs: { lang: "fr" },
       link: [
-        { rel: "canonical", href: "https://wordus.xyz" },
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
         {
           rel: "icon",
@@ -59,7 +59,7 @@ export default defineNuxtConfig({
         {
           name: "description",
           content:
-            "Wordus est un jeu de dactylographie multijoueur en temps réel : crée ta partie (langue FR/EN/latin, 30–180 s, 1–8 mots), choisis ton avatar/pseudo, partage le code d’invitation et grimpe au scoreboard en devinant les mots plus vite que tes amis",
+            "Jeu de dactylographie multijoueur gratuit : tape les mots plus vite que tes amis, en français, anglais ou latin. Sans compte, directement dans le navigateur.",
         },
         {
           name: "viewport",
@@ -70,19 +70,15 @@ export default defineNuxtConfig({
         { name: "msapplication-config", content: "/browserconfig.xml" },
 
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
-
-        { property: "icon", content: "/favicon.ico" },
-
         { property: "og:site_name", content: "Wordus.xyz" },
         { property: "og:type", content: "website" },
         { property: "og:locale", content: "fr_FR" },
         { property: 'og:title', content: "Wordus - Jeu de dactylographie multijoueur en temps réel" },
         { property: 'og:description', content: "Wordus.xyz — Tape plus vite que tes amis : 30 à 180 s, 1 à 8 mots, FR/EN/latin, jusqu’à 6 joueurs" },
-        { property: 'og:url', content: "https://wordus.xyz" },
         { property: 'og:image', content: "https://wordus.xyz/images/ogs/index.png" },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:width', content: '1200' },
-        { property: 'og:image:alt', content: "Wordus.xyz OG image" },
+        { property: "og:image:alt", content: "Wordus, jeu de dactylographie multijoueur en temps réel" },
         { property: 'og:image:type', content: 'image/png' },
 
         { name: "twitter:title", content: 'Wordus - Jeu de dactylographie multijoueur en temps réel' },
