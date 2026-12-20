@@ -1,3 +1,12 @@
+# [2.4.0](https://github.com/hokanosekai/wordus/compare/v2.3.1...v2.4.0) (2026-12-20)
+
+
+### Features
+
+* **i18n:** serve English under /en with hreflang alternates ([cce489f](https://github.com/hokanosekai/wordus/commit/cce489f6479ac27a39240f57e813bd24d89ca484))
+
+
+
 ## [2.3.1](https://github.com/corploc/wordus/compare/v2.3.0...v2.3.1) (2026-12-18)
 
 
