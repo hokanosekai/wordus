@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between">
       <p class="text-3xl font-bold flex items-center gap-3">
         <img :src="logoSrc" alt="Wordus" class="w-12 h-12">
-        <NuxtLink to="/" class="text-text-primary hover:opacity-80 transition">
+        <NuxtLink :to="localePath('/')" class="text-text-primary hover:opacity-80 transition">
           Wordus.xyz
         </NuxtLink>
       </p>
@@ -32,6 +32,7 @@
 
 <script setup lang="ts">
 const colorMode = useColorMode()
+const localePath = useLocalePath()
 
 const logoSrc = computed(() =>
   colorMode.value === 'dark'

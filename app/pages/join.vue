@@ -11,13 +11,15 @@
 
     <p class="max-w-3xl mx-auto px-4 pb-12 text-center text-text-secondary">
       {{ $t('joinPage.createText') }}
-      <NuxtLink to="/" class="underline text-text-primary hover:opacity-80">{{ $t('joinPage.createLink') }}</NuxtLink>
+      <NuxtLink :to="localePath('/')" class="underline text-text-primary hover:opacity-80">{{ $t('joinPage.createLink') }}</NuxtLink>
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
+const localePath = useLocalePath()
+
 definePageMeta({ layout: 'default' })
 
-usePageSeo('join', '/join')
+usePageSeo('join')
 </script>

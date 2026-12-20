@@ -56,6 +56,7 @@ import { generateRandomUsername } from '~/utils/username'
 const toast = useToast()
 const route = useRoute()
 const router = useRouter()
+const localePath = useLocalePath()
 const gameStore = useGameStore()
 const { t } = useI18n()
 
@@ -130,7 +131,7 @@ onMounted(() => {
     toast.error({
       title: t('toast.invalidRoomCode'),
     })
-    router.push('/')
+    router.push(localePath('/'))
   }
 })
 </script>

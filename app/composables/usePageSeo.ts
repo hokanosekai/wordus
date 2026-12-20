@@ -2,20 +2,19 @@ const SITE_URL = 'https://wordus.xyz'
 const OG_IMAGE = `${SITE_URL}/images/ogs/index.png`
 
 /**
- * Per-route SEO: title, description, canonical, Open Graph and Twitter tags.
- * `key` maps to the `seo.<key>` i18n entries, `path` is the canonical path.
+ * Per-route SEO: title, description, Open Graph and Twitter tags.
+ * Canonical, hreflang alternates, html lang and og:locale are set app-wide in
+ * app.vue via @nuxtjs/i18n `useLocaleHead`, so they follow the current locale.
+ * `key` maps to the `seo.<key>` i18n entries.
  */
-export const usePageSeo = (key: 'home' | 'join', path: string) => {
-  const { t, locale } = useI18n()
-  const url = `${SITE_URL}${path === '/' ? '' : path}`
+export const usePageSeo = (key: 'home' | 'join') => {
+  const { t } = useI18n()
 
   useSeoMeta({
     title: () => t(`seo.${key}.title`),
     description: () => t(`seo.${key}.description`),
     ogTitle: () => t(`seo.${key}.title`),
     ogDescription: () => t(`seo.${key}.description`),
-    ogUrl: url,
-    ogLocale: () => (locale.value === 'en' ? 'en_US' : 'fr_FR'),
     ogImage: OG_IMAGE,
     ogImageAlt: () => t(`seo.${key}.ogImageAlt`),
     twitterTitle: () => t(`seo.${key}.title`),
@@ -24,8 +23,4 @@ export const usePageSeo = (key: 'home' | 'join', path: string) => {
     twitterImageAlt: () => t(`seo.${key}.ogImageAlt`),
   })
 
-  useHead({
-    htmlAttrs: { lang: () => locale.value },
-    link: [{ rel: 'canonical', href: url }],
-  })
 }

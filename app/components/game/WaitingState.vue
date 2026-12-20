@@ -88,6 +88,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const analytics = useUmami()
 
 // Link visibility state
@@ -95,7 +96,7 @@ const isLinkVisible = ref(false)
 
 // Computed invite link from room ID
 const inviteLink = computed(() => {
-  return `${window.location.origin}/join?code=${props.room.id}`
+  return `${window.location.origin}${localePath('/join')}?code=${props.room.id}`
 })
 
 // Utility method

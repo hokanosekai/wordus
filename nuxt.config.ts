@@ -72,7 +72,6 @@ export default defineNuxtConfig({
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
         { property: "og:site_name", content: "Wordus.xyz" },
         { property: "og:type", content: "website" },
-        { property: "og:locale", content: "fr_FR" },
         { property: 'og:title', content: "Wordus - Jeu de dactylographie multijoueur en temps réel" },
         { property: 'og:description', content: "Wordus.xyz — Tape plus vite que tes amis : 30 à 180 s, 1 à 8 mots, FR/EN/latin, jusqu’à 6 joueurs" },
         { property: 'og:image', content: "https://wordus.xyz/images/ogs/index.png" },
@@ -105,12 +104,13 @@ export default defineNuxtConfig({
 
   i18n: {
     locales: [
-      { code: 'fr', name: 'Français', file: 'fr.json' },
-      { code: 'en', name: 'English', file: 'en.json' }
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' }
     ],
     defaultLocale: 'fr',
     langDir: 'locales',
-    strategy: 'no_prefix',
+    strategy: 'prefix_except_default',
+    baseUrl: 'https://wordus.xyz',
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'wordus-lang',
@@ -148,11 +148,13 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
+    // One sitemap.xml with xhtml:link alternates (no per-locale split)
+    sitemaps: false,
     autoLastmod: true,
     discoverImages: true,
     discoverVideos: true,
     debug: false,
-    exclude: ["/game"],
+    exclude: ["/game", "/en/game"],
     include: ["/**", "/images/**"],
     urls: [
       {

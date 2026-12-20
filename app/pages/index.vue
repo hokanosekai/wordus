@@ -30,17 +30,18 @@
 
     <p class="max-w-3xl mx-auto px-4 pb-12 text-center text-text-secondary">
       {{ $t('landing.ctaText') }}
-      <NuxtLink to="/join" class="underline text-text-primary hover:opacity-80">{{ $t('landing.ctaLink') }}</NuxtLink>
+      <NuxtLink :to="localePath('/join')" class="underline text-text-primary hover:opacity-80">{{ $t('landing.ctaLink') }}</NuxtLink>
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
 const { tm, rt, locale } = useI18n()
+const localePath = useLocalePath()
 
 definePageMeta({ layout: 'default' })
 
-usePageSeo('home', '/')
+usePageSeo('home')
 
 const steps = computed(() => (tm('landing.steps') as string[]).map((s) => rt(s)))
 

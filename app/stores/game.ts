@@ -26,6 +26,7 @@ export const useGameStore = defineStore('game', () => {
   // Socket reference
   let socket: Socket | null = null
   let router: any = null
+  let localePath: ReturnType<typeof useLocalePath> = (p: any) => p
   let toast: any = null
   let t: any = null
   let analytics: ReturnType<typeof useUmami> | null = null
@@ -56,6 +57,7 @@ export const useGameStore = defineStore('game', () => {
     const { $socket } = useNuxtApp()
     socket = $socket
     router = useRouter()
+    localePath = useLocalePath()
     toast = useToast()
     t = useI18n().t
     analytics = useUmami()
@@ -243,7 +245,7 @@ export const useGameStore = defineStore('game', () => {
     if (errorMessage.includes('Room not found') || errorMessage.includes('not found in room')) {
       console.log('[Socket] Room no longer exists, clearing session')
       clearSession()
-      router?.push('/')
+      router?.push(localePath('/'))
     }
 
     // If error is "Invalid input", don't show toast (too spammy)
@@ -408,7 +410,7 @@ export const useGameStore = defineStore('game', () => {
     toast?.success({
       title: t('toast.roomCreated'),
     })
-    router?.push(`/game`)
+    router?.push(localePath('/game'))
   }
 
   const handleSuccessJoin = (data: { room: Room }) => {
@@ -425,7 +427,7 @@ export const useGameStore = defineStore('game', () => {
     toast?.success({
       title: t('toast.roomJoined'),
     })
-    router?.push(`/game`)
+    router?.push(localePath('/game'))
   }
 
   const handleSuccessRejoin = (data: { room: Room; user: User }) => {
@@ -441,8 +443,8 @@ export const useGameStore = defineStore('game', () => {
 
     // Navigate to game page if not already there
     const currentPath = router?.currentRoute.value.path
-    if (!currentPath?.includes(`/game`)) {
-      router?.push(`/game`)
+    if (!currentPath?.includes('/game')) {
+      router?.push(localePath('/game'))
     }
   }
 

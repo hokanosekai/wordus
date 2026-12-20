@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between">
       <h1 class="text-3xl font-bold flex items-center gap-2">
         <img :src="logoSrc" alt="Wordus" class="w-12 h-12">
-        <NuxtLink to="/" class="text-text-primary hover:opacity-80 transition">
+        <NuxtLink :to="localePath('/')" class="text-text-primary hover:opacity-80 transition">
           Wordus.xyz
         </NuxtLink>
       </h1>
@@ -64,6 +64,8 @@
 </template>
 
 <script setup lang="ts">
+const localePath = useLocalePath()
+
 definePageMeta({
   layout: 'game'
 })
