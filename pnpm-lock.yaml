@@ -33,8 +33,8 @@ importers:
         specifier: ^6.6.4
         version: 6.6.4(supports-color@10.2.2)
       izitoast:
-        specifier: ^1.4.0
-        version: 1.4.0
+        specifier: ^1.6.0
+        version: 1.6.0
       nuxt:
         specifier: ^4.4.6
         version: 4.4.6(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.7(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.7(supports-color@10.2.2)))(@parcel/watcher@2.5.6)(@types/node@24.10.1)(@vue/compiler-sfc@3.5.34)(cac@6.7.14)(db0@0.3.4)(eslint@9.39.1(jiti@2.7.0)(supports-color@10.2.2))(ioredis@5.11.0(supports-color@10.2.2))(magicast@0.5.3)(meow@13.2.0)(optionator@0.9.4)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.34(typescript@5.9.3)))(rollup-plugin-visualizer@7.0.1(rollup@4.60.4))(rollup@4.60.4)(srvx@0.11.16)(supports-color@10.2.2)(terser@5.48.0)(typescript@5.9.3)(vite@7.3.3(@types/node@24.10.1)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.0))(vue-tsc@3.4.4(typescript@5.9.3))(yaml@2.9.0)
@@ -43,7 +43,7 @@ importers:
         version: 3.0.13(supports-color@10.2.2)
       nuxt-toast:
         specifier: ^1.4.0
-        version: 1.4.0(izitoast@1.4.0)(magicast@0.5.3)
+        version: 1.4.0(izitoast@1.6.0)(magicast@0.5.3)
       pinia:
         specifier: ^3.0.4
         version: 3.0.4(typescript@5.9.3)(vue@3.5.34(typescript@5.9.3))
@@ -3932,8 +3932,8 @@ packages:
     resolution: {integrity: sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==}
     engines: {node: '>=20'}
 
-  izitoast@1.4.0:
-    resolution: {integrity: sha512-Oc1X2wiQtPp39i5VpIjf3GJf5sfCtHKXZ5szx7RareyEeFLUlcEW0FSfBni28+Ul6KNKZRKzhVuWzSP4Xngh0w==}
+  izitoast@1.6.0:
+    resolution: {integrity: sha512-C8aMeB4EEP2qFZ+/dXrGCcuVF/KnBAKu2fq58UyVWk0Esu+sqhsH8Af9t/Z0yO6omfnPnGO2+OnV/mAojNSboQ==}
 
   jackspeak@3.4.3:
     resolution: {integrity: sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==}
@@ -9819,7 +9819,7 @@ snapshots:
 
   isexe@4.0.0: {}
 
-  izitoast@1.4.0: {}
+  izitoast@1.6.0: {}
 
   jackspeak@3.4.3:
     dependencies:
@@ -10326,10 +10326,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  nuxt-toast@1.4.0(izitoast@1.4.0)(magicast@0.5.3):
+  nuxt-toast@1.4.0(izitoast@1.6.0)(magicast@0.5.3):
     dependencies:
       '@nuxt/kit': 4.2.1(magicast@0.5.3)
-      izitoast: 1.4.0
+      izitoast: 1.6.0
     transitivePeerDependencies:
       - magicast
 

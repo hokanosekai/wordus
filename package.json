@@ -22,7 +22,7 @@
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@pinia/nuxt": "^0.11.3",
     "engine.io": "^6.6.4",
-    "izitoast": "^1.4.0",
+    "izitoast": "^1.6.0",
     "nuxt": "^4.4.6",
     "nuxt-socket-io": "^3.0.13",
     "nuxt-toast": "^1.4.0",
